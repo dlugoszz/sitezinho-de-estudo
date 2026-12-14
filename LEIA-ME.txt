@@ -1,0 +1,30 @@
+SEGUNDO CÉREBRO MÉDICO — VERSÃO 2.1
+
+COMO ABRIR NO MAC
+1. Extraia o arquivo ZIP.
+2. Abra a pasta segundo-cerebro-medico.
+3. Dê dois cliques em index.html para abrir no navegador.
+
+NOVIDADES
+- Biblioteca médica com guias autorais, objetivos, fundamentos, mapas mentais textuais e bibliografia recomendada.
+- Flashcards criados pelo usuário com revisão espaçada adaptativa (algoritmo educativo inspirado no SM-2).
+- Banco inicial de questões autorais com alternativas, feedback e explicações.
+- Planejador de tarefas com data, disciplina, duração e acompanhamento de conclusão.
+- Modo foco com temporizador de 25, 40, 50 minutos e pausa de 5 minutos.
+- Painel de atalhos para as ferramentas de aprendizagem.
+
+ARMAZENAMENTO E PRIVACIDADE
+- Fichas principais ficam no armazenamento local do navegador (IndexedDB/localStorage).
+- Flashcards, tarefas e sessões do temporizador ficam em armazenamento local do navegador.
+- Os dados não são sincronizados automaticamente entre computadores ou navegadores.
+- Faça backup regularmente. O backup principal da aplicação não inclui automaticamente os dados de flashcards/planejamento desta expansão; use o mesmo navegador/dispositivo para preservar esses módulos.
+- Não armazene informações identificáveis de pacientes.
+
+LIMITAÇÕES E USO RESPONSÁVEL
+- O banco de questões é introdutório e pequeno; não substitui questões oficiais, provas anteriores ou avaliação docente.
+- Conteúdo clínico, doses, condutas, critérios e valores de referência devem ser conferidos em diretrizes oficiais atuais e materiais institucionais.
+- Bibliografia lista livros de referência; edições, capítulos e páginas variam. Não inclui cópias de livros ou capítulos protegidos.
+- O temporizador funciona enquanto a página estiver aberta; não é um serviço de notificações em segundo plano.
+
+TECNOLOGIA
+Site estático em HTML, CSS e JavaScript. Não exige instalação de aplicativo. Para ter um endereço público, publique os arquivos em um serviço de hospedagem estática (por exemplo, GitHub Pages).

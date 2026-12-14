@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Segundo Cérebro Médico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="inicio">
+        <span class="brand-mark">✚</span>
+        <span><strong>Segundo Cérebro</strong><small>MEDICINA • ESTUDOS</small></span>
+      </a>
+      <button class="primary full" id="novoTema"><span>＋</span> Nova ficha</button>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-button active" data-view="inicio">⌂ <span>Visão geral</span></button>
+        <button class="nav-button" data-view="favoritos">☆ <span>Favoritos</span></button>
+        <button class="nav-button" data-view="biblioteca">▦ <span>Biblioteca médica</span></button>
+        <button class="nav-button" data-view="flashcards">▤ <span>Flashcards</span></button>
+        <button class="nav-button" data-view="questoes">✎ <span>Questões</span></button>
+        <button class="nav-button" data-view="planejamento">▦ <span>Planejamento</span></button>
+        <button class="nav-button" data-view="foco">◷ <span>Modo foco</span></button>
+        <button class="nav-button" data-view="busca">⌕ <span>Pesquisar</span></button>
+        <button class="nav-button" data-view="backup">⇅ <span>Backup</span></button>
+        <button class="nav-button" data-view="configuracoes">⚙ <span>Configurações</span></button>
+      </nav>
+      <div class="sidebar-label">MEUS CICLOS <button id="adicionarCiclo" class="icon-button" title="Adicionar ciclo">＋</button></div>
+      <div id="listaCiclos" class="cycle-list"></div>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span><span id="estadoArmazenamento">Salvamento local ativo</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuMobile" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Visão geral</div>
+        <div class="top-actions">
+          <label class="search-mini"><span>⌕</span><input id="buscaGlobal" placeholder="Buscar fichas..." aria-label="Buscar fichas"></label>
+          <button class="icon-button" id="alternarTema" title="Alternar tema">☾</button>
+        </div>
+      </header>
+
+      <section class="screen" id="telaInicio">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SEU ESPAÇO DE APRENDIZADO</p><h1>Visão geral</h1><p class="muted">Organize o conhecimento, conecte assuntos e acompanhe sua evolução.</p></div>
+          <button class="primary" id="novaFichaInicio">＋ Criar ficha</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▤</span><div><strong id="totalDisciplinas">0</strong><small>Disciplinas</small></div></article>
+          <article class="stat-card"><span class="stat-icon blue">▧</span><div><strong id="totalTemas">0</strong><small>Fichas criadas</small></div></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><div><strong id="totalDominados">0</strong><small>Dominadas</small></div></article>
+          <article class="stat-card"><span class="stat-icon amber">☆</span><div><strong id="totalFavoritos">0</strong><small>Favoritas</small></div></article>
+        </div>
+        <div class="section-heading"><div><h2>Meus ciclos</h2><p class="muted">Escolha um ciclo para explorar as disciplinas.</p></div><button class="text-button" id="adicionarCicloHome">＋ Novo ciclo</button></div>
+        <div id="painelCiclos" class="cycle-grid"></div>
+        <div class="section-heading"><div><h2>Fichas recentes</h2><p class="muted">Continue de onde você parou.</p></div></div>
+        <div id="ultimasFichas" class="recent-list"></div>
+        <div class="section-heading"><div><h2>Central de aprendizagem</h2><p class="muted">Ferramentas para estudar ativamente e acompanhar sua rotina.</p></div></div>
+        <div class="learning-shortcuts"><button class="learning-shortcut" data-open="flashcards"><b>▤ Flashcards</b><span>Revisão espaçada e memória ativa</span></button><button class="learning-shortcut" data-open="questoes"><b>✎ Questões</b><span>Teste seus conhecimentos</span></button><button class="learning-shortcut" data-open="planejamento"><b>▦ Planejamento</b><span>Organize suas metas</span></button><button class="learning-shortcut" data-open="foco"><b>◷ Modo foco</b><span>Pomodoro e sessões de estudo</span></button></div>
+      </section>
+
+      <section class="screen hidden" id="telaBiblioteca">
+        <div class="page-heading"><p class="eyebrow">CONTEÚDO-BASE + REFERÊNCIAS</p><h1>Biblioteca médica</h1><p class="muted">Guias autorais de estudo, mapas mentais textuais, objetivos e bibliografia para aprofundamento. Use como ponto de partida e complemente com suas aulas e fontes atualizadas.</p></div>
+        <div class="library-tools"><input id="filtroBiblioteca" type="search" placeholder="Buscar disciplina, conceito ou livro..."><select id="grupoBiblioteca"><option value="todos">Todas as áreas</option><option value="basico">Ciclo básico</option><option value="clinico">Ciclo clínico</option><option value="transversal">Formação transversal</option></select></div>
+        <div class="library-layout"><div id="listaBiblioteca" class="library-grid"></div><article id="detalheBiblioteca" class="library-detail"><div class="empty-state">Selecione uma disciplina para abrir o roteiro de estudo.</div></article></div>
+        <div class="reference-note"><strong>Base bibliográfica consultada:</strong> ementas e bibliografias universitárias que listam obras clássicas como Moore, Guyton & Hall, Junqueira, Langman, Lehninger, Robbins, Abbas, Katzung, Porto, Harrison e outros. Consulte também <a href="https://uspdigital.usp.br/jupiterweb/" target="_blank" rel="noopener">bibliografias de disciplinas da USP</a>, <a href="https://www.unip.br/medicina/" target="_blank" rel="noopener">PPC de Medicina da UNIP</a> e <a href="https://www.unmc.edu/com/education/curriculum/phase-1/textbooks.html" target="_blank" rel="noopener">lista de livros do currículo da UNMC</a>. <br><br><strong>Como usar as referências:</strong> a bibliografia indica livros reconhecidos e encontrados em ementas universitárias; edições podem variar. Não reproduzimos capítulos ou páginas protegidas. Os resumos e mapas são sínteses originais de estudo. Para condutas, doses, rastreamentos e recomendações clínicas, consulte diretrizes oficiais atuais.</div>
+      </section>
+
+      <section class="screen hidden" id="telaFlashcards">
+        <div class="page-heading"><p class="eyebrow">MEMÓRIA ATIVA • REPETIÇÃO ESPAÇADA</p><h1>Flashcards</h1><p class="muted">Tente responder antes de revelar. Avalie sua lembrança com honestidade para programar a próxima revisão.</p></div>
+        <div class="tool-stats" id="flashStats"></div>
+        <div class="flash-layout"><article class="flash-card" id="flashCard"><div class="flash-card-top"><span id="flashTag">REVISÃO</span><span id="flashCounter">0 / 0</span></div><div class="flash-question" id="flashPergunta">Nenhum cartão cadastrado.</div><div class="flash-answer hidden" id="flashResposta"></div><button class="primary" id="revelarFlash">Revelar resposta</button><div class="flash-grades hidden" id="flashNotas"><button data-grade="1" class="grade-again">Difícil</button><button data-grade="3" class="grade-good">Lembrei</button><button data-grade="5" class="grade-easy">Fácil</button></div></article>
+          <aside class="tool-side"><h3>Adicionar cartão</h3><label>Pergunta<textarea id="novoFlashQ" rows="3" placeholder="Ex.: Qual é a função principal dos pneumócitos tipo II?"></textarea></label><label>Resposta<textarea id="novoFlashA" rows="4" placeholder="Explique com suas palavras..."></textarea></label><label>Disciplina<input id="novoFlashTag" placeholder="Ex.: Histologia"></label><button class="primary" id="adicionarFlash">＋ Criar flashcard</button><p class="small-note">O algoritmo usa intervalos progressivos inspirados no SM-2. É uma adaptação educativa, não uma implementação oficial do Anki.</p></aside></div>
+        <div class="section-heading"><div><h2>Seus cartões</h2><p class="muted">Cartões vencidos aparecem primeiro.</p></div></div><div id="listaFlashcards" class="tool-list"></div>
+      </section>
+
+      <section class="screen hidden" id="telaQuestoes">
+        <div class="page-heading"><p class="eyebrow">RECUPERAÇÃO ATIVA • AUTOAVALIAÇÃO</p><h1>Questões de revisão</h1><p class="muted">Questões autorais de nível introdutório. Leia a justificativa após responder e retome os assuntos que gerarem dúvida.</p></div>
+        <div class="quiz-toolbar"><label>Área<select id="quizArea"><option value="todas">Todas as áreas</option><option value="Anatomia">Anatomia</option><option value="Fisiologia">Fisiologia</option><option value="Bioquímica">Bioquímica</option><option value="Histologia">Histologia</option><option value="Imunologia">Imunologia</option><option value="Patologia">Patologia</option></select></label><label>Quantidade<select id="quizQuantidade"><option>5</option><option>10</option><option>15</option></select></label><button class="primary" id="iniciarQuiz">Iniciar sessão</button></div>
+        <div id="quizAreaConteudo" class="quiz-panel"><div class="empty-state">Escolha a área e clique em “Iniciar sessão”.</div></div>
+      </section>
+
+      <section class="screen hidden" id="telaPlanejamento">
+        <div class="page-heading"><p class="eyebrow">ROTINA • METAS • CONSISTÊNCIA</p><h1>Planejamento de estudos</h1><p class="muted">Transforme objetivos grandes em tarefas pequenas, claras e realizáveis.</p></div>
+        <div class="tool-stats" id="plannerStats"></div>
+        <div class="planner-form"><label>O que você vai estudar?<input id="tarefaTitulo" placeholder="Ex.: Revisar potencial de ação"></label><label>Disciplina<input id="tarefaDisciplina" placeholder="Ex.: Fisiologia"></label><label>Data<input id="tarefaData" type="date"></label><label>Tempo estimado (min)<input id="tarefaMinutos" type="number" min="5" max="600" value="30"></label><button class="primary" id="adicionarTarefa">＋ Adicionar tarefa</button></div>
+        <div class="planner-filters"><button class="filter-chip active" data-task-filter="pendentes">Pendentes</button><button class="filter-chip" data-task-filter="hoje">Hoje</button><button class="filter-chip" data-task-filter="todas">Todas</button><button class="filter-chip" data-task-filter="concluidas">Concluídas</button></div><div id="listaTarefas" class="tool-list"></div>
+      </section>
+
+      <section class="screen hidden" id="telaFoco">
+        <div class="page-heading"><p class="eyebrow">ATENÇÃO • PAUSAS • CONSTÂNCIA</p><h1>Modo foco</h1><p class="muted">Uma sessão por vez. Ajuste os minutos ao seu ritmo e faça pausas regulares.</p></div>
+        <div class="focus-wrap"><div class="focus-clock"><div class="focus-ring"><span id="timerDisplay">25:00</span><small id="timerLabel">FOCO</small></div></div><div class="focus-controls"><div class="timer-presets"><button data-minutes="25" class="active">25 min</button><button data-minutes="40">40 min</button><button data-minutes="50">50 min</button><button data-minutes="5">Pausa 5</button></div><div class="timer-buttons"><button class="primary" id="timerStart">▶ Iniciar</button><button class="secondary" id="timerPause">Ⅱ Pausar</button><button class="secondary" id="timerReset">↺ Reiniciar</button></div><p class="muted" id="timerMessage">Defina uma tarefa e comece quando estiver pronta.</p><label class="focus-task">Sessão atual<input id="focusTask" placeholder="Ex.: Estudar ciclo cardíaco"></label><div class="focus-total"><strong id="sessoesHoje">0</strong><span>sessões concluídas hoje</span></div></div></div>
+      </section>
+
+      <section class="screen hidden" id="telaFavoritos">
+        <div class="page-heading"><p class="eyebrow">SUA COLEÇÃO</p><h1>Favoritos</h1><p class="muted">Fichas marcadas para encontrar rapidamente.</p></div>
+        <div id="listaFavoritos" class="topic-list"></div>
+      </section>
+
+      <section class="screen hidden" id="telaBusca">
+        <div class="page-heading"><p class="eyebrow">LOCALIZE SEU CONTEÚDO</p><h1>Pesquisar fichas</h1></div>
+        <div class="filter-panel">
+          <input id="buscaCiclo" placeholder="Digite palavras, tags ou termos..." aria-label="Termo de pesquisa">
+          <select id="buscaTipo"><option value="">Todos os tipos</option><option value="doenca">Doença/condição</option><option value="farmaco">Fármaco</option><option value="aula">Aula/resumo</option><option value="livre">Livre</option><option value="caso">Caso clínico</option></select>
+          <select id="buscaStatus"><option value="">Todos os status</option><option value="estudando">Estudando</option><option value="revisar">Revisar</option><option value="dominado">Dominado</option></select>
+        </div>
+        <p class="muted" id="resumoBusca"></p><div id="resultadosBusca" class="topic-list"></div>
+      </section>
+
+      <section class="screen hidden" id="telaBackup">
+        <div class="page-heading"><p class="eyebrow">SEGURANÇA DOS SEUS ESTUDOS</p><h1>Backup e restauração</h1><p class="muted">Exporte seus dados para guardar uma cópia ou importe um backup anterior.</p></div>
+        <div class="settings-card">
+          <div><h3>Exportar dados</h3><p class="muted">Baixe um arquivo JSON com ciclos, disciplinas, fichas e configurações.</p></div>
+          <button class="primary" id="exportarBackup">⇩ Exportar backup</button>
+        </div>
+        <div class="settings-card">
+          <div><h3>Importar dados</h3><p class="muted">A importação substitui os dados atuais. Faça um backup antes.</p></div>
+          <label class="file-button">Selecionar arquivo JSON<input type="file" id="arquivoImportacao" accept=".json,application/json" hidden></label>
+          <button class="secondary" id="importarBackup" disabled>Importar backup</button>
+        </div>
+        <p class="small-note">Seus dados ficam neste navegador/dispositivo. Exportar um backup regularmente evita perdas caso você limpe os dados do navegador.</p>
+      </section>
+
+      <section class="screen hidden" id="telaConfiguracoes">
+        <div class="page-heading"><p class="eyebrow">PREFERÊNCIAS</p><h1>Configurações</h1><p class="muted">Ajuste a aparência e a experiência de leitura.</p></div>
+        <div class="settings-card"><div><h3>Aparência</h3><p class="muted">Escolha o tema visual do aplicativo.</p></div><select id="configTema"><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="sistema">Seguir sistema</option></select></div>
+        <div class="settings-card"><div><h3>Tamanho do texto</h3><p class="muted">Ajuste o tamanho da leitura.</p></div><select id="configFonte"><option value="15">Pequeno</option><option value="16">Padrão</option><option value="18">Grande</option><option value="20">Muito grande</option></select></div>
+        <button class="primary" id="salvarConfiguracoes">Salvar preferências</button>
+      </section>
+
+      <section class="screen hidden" id="telaSobre">
+        <div class="page-heading"><p class="eyebrow">INFORMAÇÕES</p><h1>Sobre o projeto</h1></div>
+        <div class="settings-card vertical"><h3>Segundo Cérebro Médico</h3><p>Um organizador pessoal de estudos para estruturar fichas, resumos e revisões por ciclos e disciplinas.</p><p class="small-note">Material educacional. Não substitui livros, aulas, protocolos institucionais ou fontes oficiais. Confira informações clínicas, doses, condutas e valores de referência em fontes confiáveis e atualizadas.</p></div>
+      </section>
+
+      <section class="screen hidden" id="telaDisciplina">
+        <div class="page-heading">
+          <div class="page-heading-actions"><button class="text-button" id="voltarInicio">← Visão geral</button><button class="text-button" id="editarDisciplina">••• Gerenciar</button></div>
+          <p class="eyebrow" id="caminhoDisciplina">CICLO</p><h1 id="nomeDisciplinaPagina">Disciplina</h1><p class="muted" id="descricaoDisciplinaPagina"></p>
+          <div class="progress-summary"><span id="progressoDisciplinaTexto">0% dominado</span><div class="progress-track"><span id="progressoDisciplinaBarra"></span></div></div>
+        </div>
+        <div class="toolbar-row"><div class="filter-panel compact"><select id="filtroStatus"><option value="">Todos os status</option><option value="estudando">Estudando</option><option value="revisar">Revisar</option><option value="dominado">Dominado</option></select><select id="filtroTipo"><option value="">Todos os tipos</option><option value="doenca">Doença/condição</option><option value="farmaco">Fármaco</option><option value="aula">Aula/resumo</option><option value="livre">Livre</option><option value="caso">Caso clínico</option></select><select id="ordenarTemas"><option value="recentes">Mais recentes</option><option value="titulo">Título A–Z</option><option value="status">Status</option></select></div><button class="primary" id="novoTemaDisciplina">＋ Nova ficha</button></div>
+        <div id="listaTemas" class="topic-list"></div>
+      </section>
+
+      <section class="screen hidden" id="telaEditor">
+        <div class="editor-head"><button class="text-button" id="voltarDisciplina">← Voltar</button><span id="estadoFicha" class="save-state">Rascunho</span></div>
+        <div class="editor-title"><input id="campoTitulo" placeholder="Título da ficha" maxlength="140"><button class="icon-button" id="favoritarFicha" title="Favoritar">☆</button></div>
+        <div class="editor-meta">
+          <label>Tipo<select id="campoTipo"><option value="livre">Ficha livre</option><option value="doenca">Doença/condição</option><option value="farmaco">Fármaco</option><option value="aula">Aula/resumo</option><option value="caso">Caso clínico fictício</option></select></label>
+          <label>Status<select id="campoStatus"><option value="estudando">Estudando</option><option value="revisar">Revisar</option><option value="dominado">Dominado</option></select></label>
+          <label>Disciplina<select id="campoDisciplina"></select></label>
+        </div>
+        <label class="tag-label">Tags <input id="campoTags" placeholder="Ex.: cardiovascular, prova, revisão (separe por vírgulas)"></label>
+        <div id="camposFicha" class="structured-fields"></div>
+        <div class="editor-workspace">
+          <div class="editor-pane">
+            <div class="editor-toolbar">
+              <button data-format="h2" title="Título">H₂</button><button data-format="bold" title="Negrito"><b>B</b></button><button data-format="italic" title="Itálico"><i>I</i></button><button data-format="ul" title="Lista">☷</button><button data-format="quote" title="Citação">❞</button><button data-format="code" title="Código">‹›</button>
+              <span class="muted tiny">Editor em Markdown</span>
+            </div>
+            <textarea id="campoConteudo" spellcheck="true" placeholder="Escreva sua ficha aqui...&#10;&#10;Você pode usar Markdown: ## Título, **negrito**, *itálico*, - listas."></textarea>
+          </div>
+          <div class="preview-pane"><div class="preview-label">PRÉ-VISUALIZAÇÃO</div><article id="previaConteudo" class="markdown-preview"></article></div>
+        </div>
+        <div class="editor-footer"><span class="small-note">Salvamento automático neste dispositivo.</span><div><button class="secondary" id="imprimirFicha">Imprimir / PDF</button><button class="primary" id="salvarFichaFinal">Salvar ficha</button></div></div>
+      </section>
+    </main>
+  </div>
+  <div id="notificacao" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="modalGeral" class="modal"><form method="dialog"><button class="icon-button modal-close" aria-label="Fechar">×</button></form><div id="conteudoModal"></div></dialog>
+  <script src="js/library-data.js"></script>
+  <script src="js/library-ui.js"></script>
+  <script src="js/study-tools.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
